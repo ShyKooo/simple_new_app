@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма на Vue</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <style> [v-cloak] {display: none;}</style>
+</head>
+<body>
+    <div class="container pt-5 pb-5" id="app" v-cloak>
+        <div class="card p-5">
+            <h1 class="main-title">План по изучению Vue 3</h1>
+            <p>{{text[pointer]}}</p>
+            <div class="buttons d-flex wrap justify-content-between">
+                <div class="div">
+                    <button :class="['btn-circle', {'active-circle' : pointer > 1}, {'current-circle' : pointer == 1}]" @click="pointer = 1">1</button>
+                    <span>Основы</span>
+                </div>
+                <div class="div">
+                    <button :class="['btn-circle', {'active-circle' : pointer > 2}, {'current-circle' : pointer == 2}]" @click="pointer = 2">2</button>
+                    <span>Компоненты</span>
+                </div>
+                <div class="div">
+                    <button :class="['btn-circle', {'active-circle' : pointer > 3}, {'current-circle' : pointer == 3}]" @click="pointer = 3">3</button>
+                    <span>Роутер</span>
+                </div>
+                <div class="div">
+                    <button :class="['btn-circle', {'active-circle' : pointer > 4}, {'current-circle' : pointer == 4}]" @click="pointer = 4">4</button>
+                    <span>Vuex</span>
+                </div>
+                <div class="div">
+                    <button :class="['btn-circle', {'current-circle' : pointer == 5}]" @click="pointer = 5">5</button>
+                    <span>Compositions</span>
+                </div>
+
+            </div>
+            <div class="btn-nav">
+                <button :class="['btn', 'rounded-5', 'border', 'btn-light', {'disabled' : pointer == 1}, {'hidden' : pointer == 5}]"
+                @click="pointer !== 1 && pointer--">Назад</button>
+                <button 
+                :class="pointer !== 5 ? ['btn', 'rounded-5', 'border', 'btn-success'] : ['btn', 'rounded-5', 'border', 'btn-light']"
+                @click="pointer !== 5 ? pointer++ : pointer = 1"
+                >
+                    {{pointer != 5 ? 'Вперед' : 'Начать заново'}}
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
